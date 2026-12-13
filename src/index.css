@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --void: #05070c;
+    --panel: #0b101b;
+    --signal: #00f0ff;
+  }
+
+  html {
+    background: var(--void);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Lenis owns smooth scrolling; native smooth scroll would fight it. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  body {
+    @apply bg-void font-sans text-ink;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(0, 240, 255, 0.28);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  /* Hide the native cursor only when the custom reticle is active. */
+  html.has-reticle,
+  html.has-reticle * {
+    cursor: none !important;
+  }
+  html.has-reticle input,
+  html.has-reticle textarea {
+    cursor: text !important;
+  }
+}
+
+@layer components {
+  /* Monospaced telemetry label: 01 // MISSION */
+  .hud-label {
+    @apply font-mono text-[11px] uppercase tracking-hud text-ink-dim;
+  }
+
+  /* Fine HUD grid used as a background layer. */
+  .hud-grid {
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.055) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hud-grid-fine {
+    background-image:
+      linear-gradient(rgba(138, 151, 173, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(138, 151, 173, 0.06) 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+
+  /* Hexagon lattice: a nod to the opendigital.ma brand pattern. */
+  .hex-field {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 55 16.5v31L28 63 1 47.5v-31Z M28 63v34' fill='none' stroke='%2300F0FF' stroke-opacity='.11' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 56px 97px;
+  }
+
+  .panel {
+    @apply relative border border-white/[0.07] bg-slate-panel/95;
+  }
+
+  /* Hairline glow border that brightens on hover. */
+  .glow-edge {
+    @apply transition-[box-shadow,border-color] duration-300;
+  }
+  .glow-edge:hover {
+    @apply border-cyan-signal/40 shadow-glow;
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #e6edf7 10%, #00f0ff 55%, #2fd6a0 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn {
+    @apply relative inline-flex items-center gap-3 px-5 py-3 font-mono text-xs uppercase tracking-hud transition-colors duration-200;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .btn-primary {
+    @apply bg-cyan-signal text-void hover:bg-white;
+  }
+  .btn-ghost {
+    @apply bg-white/[0.04] text-ink ring-1 ring-inset ring-white/15 hover:bg-cyan-signal/10 hover:text-cyan-signal hover:ring-cyan-signal/50;
+  }
+
+  .field {
+    @apply w-full border border-white/10 bg-void/60 px-4 py-3 font-mono text-sm text-ink placeholder:text-ink-faint transition-colors focus:border-cyan-signal/60 focus:outline-none focus:ring-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
